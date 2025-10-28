@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Johnson GAO · Pixel World</title>
+    <link href="https://unpkg.com/nes.css@latest/css/nes.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-cubic@1.0.1/css/cubic.css">
+    <link href="https://fonts.googleapis.com/css?family=Press+Start+2P" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Cubic 11', 'Press Start 2P', sans-serif;
+            margin: 0; color: #fff; background-color: #212529;
+            background-image: url('assets/background.jpg');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            image-rendering: pixelated; text-shadow: 2px 2px #000;
+        }
+        body::before {
+            content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1;
+            background-image: radial-gradient(rgba(0,0,0,0.25) 1px, transparent 0);
+            background-size: 4px 4px;
+        }
+        .container { position: relative; z-index:2; }
+        section { min-height: 100vh; display:flex; align-items:center; padding: 4rem 0; box-sizing: border-box;}
+        .inner { width: 92%; max-width: 1080px; margin: 0 auto; }
+        
+        header {
+             position: fixed; top:0; left:0; right:0; z-index: 10;
+             background-color: rgba(33, 37, 41, 0.85);
+             backdrop-filter: blur(10px);
+             border-bottom: 4px solid #fff;
+        }
+        .topnav { 
+            padding: 0.75rem 1rem;
+            display:flex; align-items:center; justify-content:space-between;
+            max-width: 1100px; margin: 0 auto;
+        }
+        .topnav .brand { font-size: 1.2rem; }
+        .topnav .links { display:flex; gap: 1rem; flex-wrap: wrap; align-items: center;}
+        .topnav a { color:#fff; text-decoration:none; font-size: 0.9rem; transition: color 0.2s ease-out; }
+        .topnav a:hover { color: #ff9248; } /* 添加悬停颜色变化 */
+        .lang-switcher button { margin-left: 0.5rem; }
+        
+        #hero .intro { display:grid; grid-template-columns: 1.2fr 0.8fr; gap: 2rem; align-items:center; }
+        #hero h1 { font-size: 2.2rem; margin: 0 0 1rem; }
+        .contacts { display:flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
+        .contacts a { color:#fff; text-decoration:none; }
+        .quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+        .quick-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .quick-links i { margin: 0; }
+
+        /* 不再需要 X 图标的特殊处理 */
+        
+        .grid { display:grid; grid-template-columns: repeat(4, minmax(140px,1fr)); gap: 1.25rem; }
+        .card { 
+            display:flex; flex-direction:column; align-items:center; padding:1rem; 
+            background-color: rgba(33,37,41,0.85); border: 4px solid #fff; text-align: center;
+            transition: transform 0.2s ease-out;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+        }
+        .card i { display:flex; align-items:center; justify-content:center; height: 4.5rem; width: 4.5rem; margin-bottom: 0.5rem; font-size: 4rem; }
+        .card .card-desc { font-size: 0.8rem; opacity: 0.8; margin-top: 0.5rem; }
+        .icon-chart { display:inline-flex; width: 80%; height:80%; align-items:flex-end; gap:6px; justify-content:center; }
+        .icon-chart span { background:#fff; display:inline-block; width:15px; box-shadow:2px 2px #000; }
+        .icon-chart .bar1{height:50%} .icon-chart .bar2{height:80%} .icon-chart .bar3{height:30%}
+        
+        .sec-title { font-size: 1.4rem; margin-bottom: 1rem; }
+        .muted { opacity: 0.9; }
+        
+        @media (max-width: 900px) {
+            #hero .intro { grid-template-columns: 1fr; }
+            .grid { grid-template-columns: repeat(2, minmax(140px,1fr)); }
+            .topnav .links { display: none; }
+        }
+        @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <header>
+        <nav class="topnav">
+            <div class="brand" data-key="nav_brand">Johnson GAO</div>
+            <div class="links">
+                <a href="#hero" data-key="nav_home">Home</a>
+                <a href="#works" data-key="nav_works">Works</a>
+                <a href="#about" data-key="nav_about">About</a>
+                <a href="#contact" data-key="nav_contact">Contact</a>
+                <div class="lang-switcher">
+                    <button type="button" class="nes-btn is-small" data-lang="en">EN</button>
+                    <button type="button" class="nes-btn is-small" data-lang="zh-TW">繁</button>
+                    <button type="button" class="nes-btn is-small" data-lang="zh-CN">简</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section id="hero">
+            <div class="inner">
+                <div class="intro">
+                    <div>
+                        <h1 data-key="hero_h1">Johnson GAO</h1>
+                        <p class="muted" data-key="hero_p1">数据可视化 · 软件开发 · 摄影</p>
+                        <p class="muted" data-key="hero_p2">我用像素风产品与代码，连接用户与价值。这里是我的作品与案例集。</p>
+                        <div class="contacts">
+                            <a class="nes-btn is-primary" href="#contact" data-key="hero_contact_btn">联系我</a>
+                            <a class="nes-btn" href="#works" data-key="hero_works_btn">查看作品</a>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="nes-container is-dark with-title">
+                            <p class="title" data-key="hero_links_title">Quick Links</p>
+                            <div class="quick-links">
+                                <a href="#" target="_blank"><i class="nes-icon github is-medium"></i></a>
+                                <a href="mailto:gaozikai912@gmail.com"><i class="nes-icon gmail is-medium"></i></a>
+                                <a href="#" target="_blank"><i class="nes-icon close is-medium"></i></a>
+                                <a href="#" target="_blank"><i class="nes-icon instagram is-medium"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="works">
+            <div class="inner">
+                <h2 class="sec-title" data-key="works_title">精选作品 · Works</h2>
+                <div class="grid">
+                    <div class="card">
+                        <a href="#data-viz" style="text-decoration: none; color: white; display: contents;">
+                            <i><div class="icon-chart"><span class="bar1"></span><span class="bar2"></span><span class="bar3"></span></div></i>
+                            <div data-key="work1_title">数据可视化</div>
+                            <p class="muted card-desc" data-key="work1_desc">数据可视化, Pandas, Plotly, Streamlit Dashboard</p>
+                        </a>
+                    </div>
+                    <div class="card">
+                        <a href="#software-dev" style="text-decoration: none; color: white; display: contents;">
+                            <i class="nes-octocat is-animated"></i>
+                            <div data-key="work2_title">软件开发</div>
+                            <p class="muted card-desc" data-key="work2_desc">iOS App, macOS App, Chrome 插件, 网页端应用</p>
+                        </a>
+                    </div>
+                    <div class="card">
+                        <a href="#photography" style="text-decoration: none; color: white; display: contents;">
+                            <i class="nes-icon camera is-large"></i>
+                            <div data-key="work3_title">摄影</div>
+                            <p class="muted card-desc" data-key="work3_desc">用光影记录故事</p>
+                        </a>
+                    </div>
+                    <div class="card">
+                        <a href="#about" style="text-decoration: none; color: white; display: contents;">
+                           <i class="nes-icon user is-large"></i>
+                           <div data-key="work4_title">关于我</div>
+                           <p class="muted card-desc" data-key="work4_desc">了解更多关于我的故事</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 新增：数据可视化详情区域 -->
+        <section id="data-viz">
+            <div class="inner">
+                <h2 class="sec-title" data-key="data_viz_title">数据可视化 · Data Visualization</h2>
+                <div class="nes-container is-dark with-title">
+                    <p class="title" data-key="details_subtitle">项目详情</p>
+                    <p data-key="data_viz_content">这里可以放置您关于数据可视化项目的详细介绍、截图或嵌入式应用。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 新增：软件开发详情区域 -->
+        <section id="software-dev">
+            <div class="inner">
+                <h2 class="sec-title" data-key="software_dev_title">软件开发 · Software Development</h2>
+                <div class="nes-container is-dark with-title">
+                    <p class="title" data-key="details_subtitle">项目详情</p>
+                    <p data-key="software_dev_content">这里可以放置您关于 iOS/macOS/Web/Chrome 插件等项目的详细介绍、截图和链接。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 新增：摄影详情区域 -->
+        <section id="photography">
+            <div class="inner">
+                <h2 class="sec-title" data-key="photography_title">摄影 · Photography</h2>
+                <div class="nes-container is-dark with-title">
+                    <p class="title" data-key="photography_subtitle">作品集</p>
+                    <p data-key="photography_content">这里可以放置您的摄影作品集，例如一个画廊或轮播图。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about">
+            <div class="inner">
+                <h2 class="sec-title" data-key="about_title">关于我 · About</h2>
+                <div class="nes-container is-dark">
+                    <p data-key="about_p1">你好，我是 Johnson GAO。</p>
+                    <p data-key="about_p2">一名热爱创造、关注可落地价值的开发者。擅长数据可视化与跨端软件开发，同时也是一名热情的摄影师，喜欢用光影记录故事。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="inner">
+                <h2 class="sec-title" data-key="contact_title">联系我 · Contact</h2>
+                <div class="nes-container is-dark with-title">
+                    <p class="title" data-key="contact_form_title">给我留言</p>
+                    <p data-key="contact_intro">项目需求、合作或内容共创，欢迎随时通过邮件或以下表单联系。</p>
+                    <p><strong>Email:</strong> <a href="mailto:gaozikai912@gmail.com">gaozikai912@gmail.com</a></p>
+                    <form style="margin-top: 1.5rem;">
+                         <div class="nes-field">
+                             <label for="email_field" data-key="contact_email_label">您的邮箱</label>
+                             <input type="email" id="email_field" class="nes-input">
+                         </div>
+                         <div class="nes-field" style="margin-top:0.75rem;">
+                             <label for="textarea_field" data-key="contact_msg_label">您的留言</label>
+                             <textarea id="textarea_field" class="nes-textarea" rows="4"></textarea>
+                         </div>
+                         <button type="button" class="nes-btn is-primary" style="margin-top:0.75rem;" data-key="contact_send_btn">发送</button>
+                     </form>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        const i18n = {
+            'en': {
+                'nav_brand': 'Johnson GAO',
+                'nav_home': 'Home', 'nav_works': 'Works', 'nav_about': 'About', 'nav_contact': 'Contact',
+                'hero_h1': 'Johnson GAO',
+                'hero_p1': 'Data Viz · Software Dev · Photography',
+                'hero_p2': 'Connecting users and value with pixel-style products and code. Here is my portfolio.',
+                'hero_contact_btn': 'Contact Me', 'hero_works_btn': 'See Works',
+                'hero_links_title': 'Quick Links',
+                'works_title': 'Featured Works',
+                'work1_title': 'Data Visualization',
+                'work1_desc': 'Data Visualization, Pandas, Plotly, Streamlit Dashboard',
+                'work2_title': 'Software Development',
+                'work2_desc': 'iOS App, macOS App, Chrome Extensions, Web Apps',
+                'work3_title': 'Photography',
+                'work3_desc': 'Capturing stories with light and shadow',
+                'work4_title': 'About Me',
+                'work4_desc': 'Learn more about my story',
+                'about_title': 'About Me',
+                'about_p1': 'Hello, I\'m Johnson GAO.',
+                'about_p2': 'A developer passionate about creating and focusing on tangible value. Specializing in data visualization and cross-platform software development, and also an enthusiastic photographer who loves to tell stories with light and shadow.',
+                'contact_title': 'Contact Me',
+                'contact_form_title': 'Send a Message',
+                'contact_intro': 'For project inquiries, collaborations, or content creation, feel free to contact me via email or the form below.',
+                'contact_email_label': 'Your Email',
+                'contact_msg_label': 'Your Message',
+                'contact_send_btn': 'Send',
+                'details_subtitle': 'Project Details',
+                'data_viz_title': 'Data Visualization',
+                'data_viz_content': 'Here you can place detailed descriptions, screenshots, or embedded applications for your data visualization projects.',
+                'software_dev_title': 'Software Development',
+                'software_dev_content': 'Here you can showcase details, screenshots, and links for your projects like iOS/macOS/Web Apps and Chrome Extensions.',
+                'photography_title': 'Photography',
+                'photography_subtitle': 'Portfolio',
+                'photography_content': 'Here you can place your photography portfolio, such as a gallery or carousel.'
+            },
+            'zh-CN': {
+                'nav_brand': 'Johnson GAO',
+                'nav_home': '首页', 'nav_works': '作品', 'nav_about': '关于', 'nav_contact': '联系',
+                'hero_h1': 'Johnson GAO',
+                'hero_p1': '数据可视化 · 软件开发 · 摄影',
+                'hero_p2': '我用像素风产品与代码，连接用户与价值。这里是我的作品与案例集。',
+                'hero_contact_btn': '联系我', 'hero_works_btn': '查看作品',
+                'hero_links_title': '快速链接',
+                'works_title': '精选作品',
+                'work1_title': '数据可视化',
+                'work1_desc': '数据可视化, Pandas, Plotly, Streamlit Dashboard',
+                'work2_title': '软件开发',
+                'work2_desc': 'iOS App, macOS App, Chrome 插件, 网页端应用',
+                'work3_title': '摄影',
+                'work3_desc': '用光影记录故事',
+                'work4_title': '关于我',
+                'work4_desc': '了解更多关于我的故事',
+                'about_title': '关于我',
+                'about_p1': '你好，我是 Johnson GAO。',
+                'about_p2': '一名热爱创造、关注可落地价值的开发者。擅长数据可视化与跨端软件开发，同时也是一名热情的摄影师，喜欢用光影记录故事。',
+                'contact_title': '联系我',
+                'contact_form_title': '给我留言',
+                'contact_intro': '项目需求、合作或内容共创，欢迎随时通过邮件或以下表单联系。',
+                'contact_email_label': '您的邮箱',
+                'contact_msg_label': '您的留言',
+                'contact_send_btn': '发送',
+                'details_subtitle': '项目详情',
+                'data_viz_title': '数据可视化',
+                'data_viz_content': '这里可以放置您关于数据可视化项目的详细介绍、截图或嵌入式应用。',
+                'software_dev_title': '软件开发',
+                'software_dev_content': '这里可以放置您关于 iOS/macOS/Web/Chrome 插件等项目的详细介绍、截图和链接。',
+                'photography_title': '摄影',
+                'photography_subtitle': '作品集',
+                'photography_content': '这里可以放置您的摄影作品集，例如一个画廊或轮播图。'
+            },
+            'zh-TW': {
+                'nav_brand': 'Johnson GAO',
+                'nav_home': '首頁', 'nav_works': '作品', 'nav_about': '關於', 'nav_contact': '聯繫',
+                'hero_h1': 'Johnson GAO',
+                'hero_p1': '數據可視化 · 軟體開發 · 攝影',
+                'hero_p2': '我用像素風產品與代碼，連接用戶與價值。這裡是我的作品與案例集。',
+                'hero_contact_btn': '聯繫我', 'hero_works_btn': '查看作品',
+                'hero_links_title': '快速鏈接',
+                'works_title': '精選作品',
+                'work1_title': '數據可視化',
+                'work1_desc': '數據可視化, Pandas, Plotly, Streamlit Dashboard',
+                'work2_title': '軟體開發',
+                'work2_desc': 'iOS App, macOS App, Chrome 插件, 網頁端應用',
+                'work3_title': '攝影',
+                'work3_desc': '用光影記錄故事',
+                'work4_title': '關於我',
+                'work4_desc': '了解更多關於我的故事',
+                'about_title': '關於我',
+                'about_p1': '你好，我是 Johnson GAO。',
+                'about_p2': '一名熱愛創造、關注可落地價值的開發者。擅長數據可視化與跨端軟體開發，同時也是一名熱情的攝影師，喜歡用光影記錄故事。',
+                'contact_title': '聯繫我',
+                'contact_form_title': '給我留言',
+                'contact_intro': '項目需求、合作或內容共創，歡迎隨時通過郵件或以下表單聯繫。',
+                'contact_email_label': '您的郵箱',
+                'contact_msg_label': '您的留言',
+                'contact_send_btn': '發送',
+                'details_subtitle': '項目詳情',
+                'data_viz_title': '數據可視化',
+                'data_viz_content': '這裡可以放置您關於數據可視化項目的詳細介紹、截圖或嵌入式應用。',
+                'software_dev_title': '軟體開發',
+                'software_dev_content': '這裡可以放置您關於 iOS/macOS/Web/Chrome 插件等項目的詳細介紹、截圖和鏈接。',
+                'photography_title': '攝影',
+                'photography_subtitle': '作品集',
+                'photography_content': '這裡可以放置您的攝影作品集，例如一個畫廊或輪播圖。'
+            }
+        };
+        let currentLang = 'en';
+        function applyLang() {
+            document.documentElement.lang = currentLang;
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (i18n[currentLang][key]) {
+                    el.innerText = i18n[currentLang][key];
+                }
+            });
+        }
+        document.querySelectorAll('.lang-switcher button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentLang = btn.dataset.lang;
+                applyLang();
+            });
+        });
+        applyLang();
+    </script>
+  </body>
+</html>
